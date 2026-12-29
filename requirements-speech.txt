@@ -1,0 +1,2 @@
+# optional: pronunciation drill (speech-to-text)
+faster-whisper>=1.0

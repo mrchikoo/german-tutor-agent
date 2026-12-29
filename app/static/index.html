@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Übungsheft – German tutor B1 → B2</title>
+<meta name="theme-color" content="#f6f8fc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f8fc; --grid:#dfe7f4; --ink:#15213b; --muted:#566280; --line:#c9d4e8;
+  --pen:#2342c4; --pen-soft:#e6ebfb; --red:#c8223a; --red-soft:#fdecee;
+  --mark:#ffe35c; --ok:#17795a; --ok-soft:#e3f4ec; --sheet:#fffffe;
+  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --de:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --cell:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--ui);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:var(--cell) var(--cell);min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.brand{font:700 22px/1 var(--ui);letter-spacing:-.02em}
+.brand small{display:block;font:500 12px/1.3 var(--ui);color:var(--muted);letter-spacing:0;margin-top:4px}
+.mode{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--sheet);color:var(--muted);white-space:nowrap}
+.mode b{color:var(--ink)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;padding:12px 4px 10px;border:0;background:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button small{font-weight:400;font-size:11px}
+nav.tabs button[aria-selected=true]{color:var(--pen);box-shadow:inset 0 3px 0 var(--pen)}
+@media(min-width:760px){
+  nav.tabs{position:static;border:0;background:none;gap:6px;margin-bottom:14px;padding:0}
+  nav.tabs button{flex:0 0 auto;flex-direction:row;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--sheet);box-shadow:none}
+  nav.tabs button[aria-selected=true]{background:var(--pen);color:#fff;border-color:var(--pen);box-shadow:none}
+  nav.tabs button small{display:none}
+  .wrap{padding-bottom:60px}
+}
+/* the notebook page */
+.page{position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:22px 20px 22px 44px;box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(21,33,59,.35);margin-bottom:16px;
+  background-image:repeating-linear-gradient(transparent 0 31px,#e8eef9 31px 32px)}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:#e9a0aa}
+.page > *{position:relative}
+.plain{background-image:none}
+.plain::before{display:none}
+h2{font:700 20px/1.25 var(--ui);margin:0 0 4px;letter-spacing:-.01em}
+h3{font:600 15px/1.3 var(--ui);margin:0 0 8px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.btn{border:1.5px solid var(--pen);background:var(--pen);color:#fff;padding:11px 20px;border-radius:8px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{background:#1b36a3}
+.btn.ghost{background:transparent;color:var(--pen)}
+.btn.ghost:hover{background:var(--pen-soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+select{border:1.5px solid var(--line);border-radius:8px;background:var(--sheet);padding:10px 12px;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pen-soft);color:var(--pen)}
+.chip.err{background:var(--red-soft);color:var(--red)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:8px;height:8px;border:1.5px solid var(--pen);display:block}
+.dots i.on{background:var(--pen)}
+.why{font:italic 400 15px/1.4 var(--de);color:var(--muted);margin:10px 0 0}
+/* session progress made of grid cells */
+.cells{display:flex;gap:4px;margin-bottom:14px}
+.cells i{flex:1;height:10px;border:1.5px solid var(--pen);border-radius:2px;max-width:48px}
+.cells i.done{background:var(--ok);border-color:var(--ok)}
+.cells i.half{background:var(--mark);border-color:#b79b00}
+.cells i.miss{background:var(--red);border-color:var(--red)}
+.cells i.now{background:var(--pen-soft)}
+/* exercise */
+.instr{font-weight:600;margin:14px 0 0}
+.instr-en{color:var(--muted);font-size:14px;margin:0 0 16px}
+.sentence{font:400 22px/32px var(--de);margin:0 0 14px}
+.sentence input.gap{font:600 22px/28px var(--de);border:0;border-bottom:2.5px solid var(--pen);background:var(--pen-soft);border-radius:4px 4px 0 0;padding:0 6px;margin:0 2px;color:var(--pen);width:9ch;text-align:center}
+.sentence input.gap.short{width:4ch}
+.sentence input.gap.wide{width:13ch}
+.sentence input.gap:disabled{background:transparent}
+.source{font:400 22px/32px var(--de);padding:2px 0 2px 14px;border-left:3px solid var(--mark);margin:0 0 14px}
+textarea.answer,input.line{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;font:400 20px/1.5 var(--de);resize:vertical}
+textarea.answer:focus,input.line:focus{border-color:var(--pen)}
+.options{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.options button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font:500 18px var(--de);cursor:pointer;min-height:44px}
+.options button:hover,.options button.sel{border-color:var(--pen);background:var(--pen-soft)}
+.hint{margin:0 0 12px;padding:8px 12px;background:#fff9d6;border-left:3px solid #d4b800;font-size:14px;border-radius:0 6px 6px 0}
+.wc{font-size:13px;color:var(--muted);margin:6px 0 12px}
+/* feedback: red-pen */
+.verdict{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.verdict b{font:700 26px/1.1 var(--ui);letter-spacing:-.02em}
+.verdict.correct b{color:var(--ok)} .verdict.partially_correct b{color:#8a6d00} .verdict.incorrect b{color:var(--red)}
+.mine{font:400 22px/48px var(--de);margin:6px 0 10px}
+.mine del{color:var(--red);text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.mine ins{position:relative;text-decoration:none;font:700 26px/1 var(--hand);color:var(--red);margin-left:6px}
+.mine ins::before{content:"";position:absolute;left:-2px;right:-2px;bottom:-3px;height:3px;background:var(--mark);z-index:-1}
+.model{font:600 20px/1.45 var(--de);padding:10px 14px;background:var(--ok-soft);border-radius:6px;margin:0 0 14px}
+.corr{border-top:1px dashed var(--line);padding:12px 0}
+.corr .pair{font:400 18px var(--de);margin-bottom:4px}
+.corr .pair s{color:var(--red)} .corr .pair strong{color:var(--ok)}
+.corr .de{font:400 17px/1.45 var(--de);margin:4px 0 2px}
+.stats{display:grid;gap:8px;grid-template-columns:1fr;margin:14px 0}
+@media(min-width:520px){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:14px}
+.stat b{display:block;font-size:16px}
+.up{color:var(--ok)} .down{color:var(--red)}
+details{margin:14px 0 0;font-size:13.5px}
+summary{cursor:pointer;color:var(--pen);font-weight:600;padding:6px 0}
+.trace{margin:6px 0 0;padding:0;list-style:none;font:12.5px/1.5 ui-monospace,Menlo,monospace}
+.trace li{padding:4px 0;border-bottom:1px solid #eef2fa;word-break:break-word}
+.trace .t{color:var(--pen);font-weight:700}
+.trace .fb{color:var(--red)}
+/* dashboard */
+.grid2{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.bignum{font:700 54px/1 var(--ui);letter-spacing:-.04em}
+.bignum small{font:500 16px var(--ui);letter-spacing:0;color:var(--muted);margin-left:6px}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:12px}
+.strip i{aspect-ratio:1;border:1.5px solid var(--line);border-radius:3px;background:#fff}
+.strip i.on{background:var(--pen);border-color:var(--pen)}
+.strip i.today{outline:2px solid var(--ink);outline-offset:1px}
+.lvl{display:grid;grid-template-columns:minmax(120px,170px) 1fr 38px;gap:10px;align-items:center;padding:8px 0}
+.track{position:relative;height:14px;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--line);border-radius:3px;background:#fff}
+.track span{border-right:1px solid var(--line)} .track span:last-child{border:0}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--pen-soft);border-right:3px solid var(--pen)}
+.lvl .n{font-weight:700;text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:-2px 0 4px;padding-left:max(130px,0px)}
+.bar{display:grid;grid-template-columns:minmax(130px,200px) 1fr 28px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar div.b{height:14px;background:var(--red);border-radius:2px;min-width:3px}
+.empty{padding:14px;border:1.5px dashed var(--line);border-radius:8px;color:var(--muted);font-size:15px}
+/* pronunciation */
+.target{font:400 28px/1.7 var(--de);margin:8px 0 18px}
+.target .w{display:inline-block;margin-right:.35em;position:relative;padding-top:18px}
+.target .w .heard{position:absolute;top:-4px;left:0;font:700 22px/1 var(--hand);color:var(--red);white-space:nowrap}
+.target .w.wrong{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.target .w.close{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.target .w.close .heard{color:#8a6d00}
+.target .w.missing{color:var(--red);border-bottom:2px dashed var(--red)}
+.rec{width:76px;height:76px;border-radius:50%;border:3px solid var(--red);background:#fff;cursor:pointer;display:grid;place-items:center}
+.rec i{width:30px;height:30px;border-radius:50%;background:var(--red);display:block;transition:all .15s}
+.rec.on i{border-radius:6px;width:26px;height:26px}
+.rec.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(200,34,58,.15)}}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin-top:14px}
+.toast{padding:10px 14px;border-radius:8px;background:var(--red-soft);color:#7d1424;margin:0 0 14px;font-size:14px}
+.legend span{margin-right:12px;font-size:13px}
+.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Übungsheft<small>German practice · B1 → B2</small></div>
+    <div class="mode" id="mode">…</div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-study" aria-selected="true" data-view="study">Üben<small>Practise</small></button>
+    <button role="tab" id="t-dash" aria-selected="false" data-view="dash">Fortschritt<small>Progress</small></button>
+    <button role="tab" id="t-speak" aria-selected="false" data-view="speak">Aussprache<small>Speaking</small></button>
+  </nav>
+  <main id="app" aria-live="polite"></main>
+</div>
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sid = (() => { try { let v = localStorage.getItem("tutor_sid"); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9-]/g, "").padEnd(32, "0"); localStorage.setItem("tutor_sid", v); } return v; } catch { return "anon" + "0".repeat(29); } })();
+const code = () => { try { return localStorage.getItem("tutor_code") || ""; } catch { return ""; } };
+const api = async (path, opts={}) => {
+  opts = {...opts, headers: {...(opts.headers||{}), "X-Session-Id": sid, ...(code() ? {"X-Access-Code": code()} : {})}};
+  const r = await fetch(path, opts);
+  if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch {} throw new Error(m); }
+  return r.json();
+};
+const post = (p, body) => api(p, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+
+const S = { health:null, view:"study", n:8, focus:"", session:null, cur:null, result:null, busy:false, pr:{} };
+const verdictDE = {correct:["Richtig!","Correct"], partially_correct:["Fast!","Almost"], incorrect:["Noch nicht.","Not yet"]};
+const errLabel = k => (S.health?.error_types?.[k]) || k;
+
+/* ------------------------------------------------------------------ shell */
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => go(b.dataset.view)));
+function go(v){
+  S.view = v;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === v));
+  render();
+}
+async function boot(){
+  try {
+    S.health = await api("/api/health");
+    const m = S.health.mode;
+    const h = S.health;
+    $("#mode").innerHTML = m.mock ? (h.public ? "<b>Offline demo</b> · shared, no AI" : "<b>Offline demo</b> · no API key") : `<b>Claude</b> · ${esc(m.model)}`;
+    $("#mode").style.cursor = h.can_unlock ? "pointer" : "";
+    $("#mode").title = h.can_unlock ? "Enter an access code to use the live model" : "";
+    $("#mode").onclick = h.can_unlock ? async () => {
+      const c = window.prompt("Access code for the live model (empty to switch it off):", code());
+      if (c === null) return;
+      try { c ? localStorage.setItem("tutor_code", c.trim()) : localStorage.removeItem("tutor_code"); } catch {}
+      location.reload();
+    } : null;
+  } catch(e){ $("#mode").textContent = "server unreachable"; }
+  render();
+}
+function render(){
+  stopRecording(true);
+  ({study:renderStudy, dash:renderDash, speak:renderSpeak})[S.view]();
+}
+const toast = m => `<div class="toast" role="alert">${esc(m)}</div>`;
+
+/* ------------------------------------------------------------------ study */
+async function renderStudy(){
+  const app = $("#app");
+  if (!S.session){
+    let due = "…";
+    try { due = (await api("/api/dashboard")).due; } catch {}
+    const skills = Object.entries(S.health?.skills || {});
+    app.innerHTML = `
+      <section class="page">
+        <h2>Heute üben</h2>
+        <p class="muted" style="margin:0 0 16px">${due > 0 ? `<b>${due}</b> card${due==1?"":"s"} due for review. They come first.` : "Nothing due right now. The tutor picks your weakest skill."}</p>
+        <div class="row" style="margin-bottom:16px">
+          <label class="small muted">Items<br><select id="n">${[5,8,12].map(n=>`<option ${n==S.n?"selected":""}>${n}</option>`)}</select></label>
+          <label class="small muted">Focus<br><select id="focus"><option value="">Mixed (tutor decides)</option>${skills.map(([k,v])=>`<option value="${k}" ${S.focus==k?"selected":""}>${esc(v)}</option>`)}</select></label>
+        </div>
+        <button class="btn" id="start">Start session</button>
+      </section>`;
+    $("#start").onclick = () => { S.n = +$("#n").value; S.focus = $("#focus").value; S.session = {results:[]}; S.cur = null; S.result = null; loadNext(); };
+    return;
+  }
+  if (S.session.finished) return renderSummary();
+  if (!S.cur){ app.innerHTML = `<section class="page"><p class="muted">The tutor is choosing your next item…</p></section>`; return; }
+  app.innerHTML = progress() + (S.result ? feedbackView() : exerciseView());
+  bindExercise();
+}
+function progress(){
+  const r = S.session.results;
+  return `<div class="cells" aria-label="Item ${r.length + (S.result?0:1)} of ${S.n}">` + Array.from({length:S.n}, (_, i) => {
+    const x = r[i]; const c = x ? (x.score >= .95 ? "done" : x.score >= .5 ? "half" : "miss") : (i === r.length ? "now" : "");
+    return `<i class="${c}"></i>`;
+  }).join("") + `</div>`;
+}
+async function loadNext(){
+  S.cur = null; S.result = null; renderStudy();
+  try { S.cur = await post("/api/next", {focus_skill: S.focus || null}); S.cur.hint_used = false; }
+  catch(e){ $("#app").innerHTML = toast("Could not load the next item: " + e.message) + `<button class="btn" onclick="loadNext()">Try again</button>`; return; }
+  renderStudy();
+  const f = $("#app input, #app textarea"); if (f) f.focus();
+}
+function dots(d){ return `<span class="dots" title="Difficulty ${d} of 5 (1 ≈ early B1, 5 ≈ hard B2)">${[1,2,3,4,5].map(i=>`<i class="${i<=d?"on":""}"></i>`).join("")}</span>`; }
+function exerciseView(){
+  const {exercise:ex, reason, source} = S.cur;
+  let body = "";
+  if (ex.type === "gap_fill" || ex.type === "vocab"){
+    const text = ex.text.replace(/\s*\([^)]*\/[^)]*\)\s*$/, "");
+    const m = text.match(/___(?:\s___)*/);
+    const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
+    const attached = /[A-Za-zäöüß]$/.test(before);
+    const cls = attached ? "short" : (m[0].includes(" ") ? "wide" : "");
+    body = `<p class="sentence">${esc(before)}<input class="gap ${cls}" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">${esc(after)}</p>`;
+    if (ex.options.length) body += `<div class="options" role="group" aria-label="Options">${ex.options.map(o=>`<button type="button" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  } else if (ex.type === "transform"){
+    body = `<p class="source">${esc(ex.text)}</p><input class="line" id="ans" autocomplete="off" spellcheck="false" aria-label="Your sentence">`;
+  } else {
+    body = `<p class="sentence" style="font-size:20px;line-height:30px">${esc(ex.text)}</p><textarea class="answer" id="ans" rows="7" spellcheck="false" aria-label="Your text"></textarea><div class="wc" id="wc">0 / ${ex.min_words} words</div>`;
+  }
+  return `<section class="page">
+    <div class="row"><span class="chip">${esc(ex.skill_label)}</span>${dots(ex.difficulty)}<span class="chip" style="background:#eef2fa;color:var(--muted)">${source === "review" ? "review" : "new"}</span></div>
+    <p class="instr">${esc(ex.instruction_de)}</p><p class="instr-en">${esc(ex.instruction_en)}</p>
+    ${body}
+    <div id="hintbox"></div>
+    <div class="row">
+      <button class="btn" id="check">Check</button>
+      ${ex.hint_en ? `<button class="btn ghost" id="hint">Hint</button>` : ""}
+      <button class="btn ghost" id="quit" style="margin-left:auto">End session</button>
+    </div>
+    <p class="why">${esc(reason)}</p>
+  </section>`;
+}
+function bindExercise(){
+  if (S.result){ const nx = $("#next"); if (nx){ nx.onclick = advance; nx.focus(); } return; }
+  const ans = $("#ans");
+  $("#check").onclick = submit;
+  $("#quit").onclick = () => { S.session.finished = true; renderStudy(); };
+  const h = $("#hint"); if (h) h.onclick = () => { S.cur.hint_used = true; $("#hintbox").innerHTML = `<p class="hint">${esc(S.cur.exercise.hint_en)} <span class="muted">(using a hint lowers the review score)</span></p>`; h.disabled = true; };
+  document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { ans.value = b.dataset.opt; document.querySelectorAll("[data-opt]").forEach(x => x.classList.toggle("sel", x === b)); ans.focus(); });
+  ans.addEventListener("keydown", e => { if (e.key === "Enter" && (ans.tagName !== "TEXTAREA" || e.metaKey || e.ctrlKey)) { e.preventDefault(); submit(); } });
+  if (S.cur.exercise.type === "writing") ans.addEventListener("input", () => {
+    const n = (ans.value.match(/[\wäöüÄÖÜß]+/g) || []).length; $("#wc").textContent = `${n} / ${S.cur.exercise.min_words} words`;
+  });
+}
+async function submit(){
+  if (S.busy) return;
+  const val = $("#ans").value.trim();
+  if (!val){ $("#ans").focus(); return; }
+  S.busy = true; $("#check").disabled = true; $("#check").textContent = "Checking…";
+  try {
+    const r = await post("/api/answer", {card_id:S.cur.card_id, answer:val, hint_used:S.cur.hint_used});
+    r.answer = val; S.result = r;
+    S.session.results.push({score:r.feedback.score, skill:S.cur.exercise.skill, label:S.cur.exercise.skill_label, level:r.level});
+  } catch(e){ S.busy = false; $("#check").disabled = false; $("#check").textContent = "Check"; $("#hintbox").innerHTML = toast(e.message); return; }
+  S.busy = false; renderStudy();
+}
+function markup(answer, corrs){
+  const hits = corrs.filter(c => c.original && answer.includes(c.original))
+    .map(c => ({c, i:answer.indexOf(c.original)})).sort((a,b) => a.i - b.i);
+  let out = "", pos = 0;
+  for (const {c,i} of hits){
+    if (i < pos) continue;
+    out += esc(answer.slice(pos, i)) + `<del>${esc(c.original)}</del>${c.corrected.length <= 24 ? `<ins>${esc(c.corrected)}</ins>` : ""}`;
+    pos = i + c.original.length;
+  }
+  return out + esc(answer.slice(pos));
+}
+function feedbackView(){
+  const {feedback:fb, review, level, trace, reference, coach, answer, notes} = S.result, ex = S.cur.exercise;
+  const [de, en] = verdictDE[fb.verdict];
+  const when = review?.scheduled ? (review.interval_days ? `in ${review.interval_days} day${review.interval_days>1?"s":""}` : "in 10 minutes") : "not scheduled (writing tasks aren't repeated)";
+  const delta = level ? level.new - level.old : 0;
+  const last = S.session.results.length >= S.n;
+  return `<section class="page">
+    <div class="verdict ${fb.verdict}"><b>${de}</b><span class="muted">${en} · ${Math.round(fb.score*100)}%</span></div>
+    ${fb.verdict !== "correct" || ex.type === "writing" ? `<div class="mine" aria-label="Your answer, marked up">${markup(answer, fb.corrections)}</div>` : ""}
+    ${ex.type !== "writing" ? `<div class="model">${esc(fb.corrected_text)}</div>` : (fb.corrected_text !== answer ? `<details open><summary>Corrected version</summary><p class="sentence" style="font-size:18px;line-height:28px">${esc(fb.corrected_text)}</p></details>` : "")}
+    <p style="margin:0 0 4px;font:400 18px/1.45 var(--de)">${esc(fb.summary_de)}</p>
+    <p class="muted small" style="margin:0">${esc(fb.summary_en)}</p>
+    ${fb.corrections.map(c => `<div class="corr">
+      <div class="row"><span class="chip err">${esc(errLabel(c.error_type))}</span></div>
+      ${c.original ? `<div class="pair"><s>${esc(c.original)}</s> → <strong>${esc(c.corrected)}</strong></div>` : `<div class="pair"><strong>${esc(c.corrected)}</strong></div>`}
+      <div class="de">${esc(c.explanation_de)}</div><div class="muted small">${esc(c.explanation_en)}</div></div>`).join("")}
+    ${fb.verdict === "correct" && (reference.explanation_de) ? `<div class="corr"><div class="de">${esc(reference.explanation_de)}</div><div class="muted small">${esc(reference.explanation_en)}</div></div>` : ""}
+    <div class="stats">
+      <div class="stat"><span class="muted">Next review</span><b>${when}</b></div>
+      ${level ? `<div class="stat"><span class="muted">${esc(level.label)} level</span><b>${level.old.toFixed(2)} → ${level.new.toFixed(2)} <span class="${delta>=0?"up":"down"}">${delta>=0?"▲":"▼"}</span></b></div>` : ""}
+    </div>
+    ${coach ? `<p class="why" style="margin-top:0">${esc(coach)}</p>` : ""}
+    ${(notes||[]).map(n => `<p class="small muted">⚠ ${esc(n)}</p>`).join("")}
+    ${result_trace(trace)}
+    <div class="row" style="margin-top:16px"><button class="btn" id="next">${last ? "Finish session" : "Next item"}</button></div>
+  </section>`;
+}
+function result_trace(trace){
+  return `<details><summary>What the tutor agent did (${trace.length} tool calls)</summary><ul class="trace">${trace.map(t =>
+    `<li><span class="t">${esc(t.tool)}</span>(${esc(Object.entries(t.input||{}).map(([k,v])=>k+"="+JSON.stringify(v)).join(", "))}) ${t.ok?"→":"✗"} ${esc(t.result)} ${t.server_fallback?'<span class="fb">[server fallback]</span>':""}</li>`).join("")}</ul></details>`;
+}
+function advance(){
+  if (S.session.results.length >= S.n){ S.session.finished = true; renderStudy(); return; }
+  loadNext();
+}
+async function renderSummary(){
+  const r = S.session.results, ok = r.filter(x => x.score >= .95).length;
+  const moved = {};
+  r.forEach(x => { if (x.level){ const m = moved[x.level.label] ||= {from:x.level.old, to:x.level.new}; m.to = x.level.new; } });
+  let due = 0; try { due = (await api("/api/dashboard")).due; } catch {}
+  $("#app").innerHTML = `<section class="page">
+    <h2>${r.length ? "Session finished" : "Session ended"}</h2>
+    ${r.length ? `<p class="bignum">${ok}<small>of ${r.length} fully correct</small></p>` : `<p class="muted">No items answered.</p>`}
+    ${Object.keys(moved).length ? `<h3 style="margin-top:18px">Level changes</h3>${Object.entries(moved).map(([k,m])=>`<div class="row spread" style="padding:4px 0;border-bottom:1px dashed var(--line)"><span>${esc(k)}</span><b>${m.from.toFixed(2)} → ${m.to.toFixed(2)} <span class="${m.to>=m.from?"up":"down"}">${m.to>=m.from?"▲":"▼"}</span></b></div>`).join("")}` : ""}
+    <p class="muted" style="margin-top:14px">${due} card${due==1?"":"s"} due for review right now.</p>
+    <div class="row"><button class="btn" id="again">New session</button><button class="btn ghost" id="todash">See progress</button></div>
+  </section>`;
+  $("#again").onclick = () => { S.session = null; renderStudy(); };
+  $("#todash").onclick = () => { S.session = null; go("dash"); };
+}
+
+/* -------------------------------------------------------------- dashboard */
+async function renderDash(){
+  const app = $("#app"); app.innerHTML = `<section class="page plain"><p class="muted">Loading…</p></section>`;
+  let d; try { d = await api("/api/dashboard"); } catch(e){ app.innerHTML = toast(e.message); return; }
+  const maxErr = Math.max(1, ...d.errors.map(e => e.n));
+  app.innerHTML = `
+  <div class="grid2">
+    <section class="page plain" style="padding-left:20px"><h3>Streak</h3>
+      <div class="bignum">${d.streak}<small>day${d.streak==1?"":"s"}</small></div>
+      <div class="strip" aria-label="Activity in the last 14 days">${d.activity.map((a,i)=>`<i class="${a.active?"on":""} ${i==13?"today":""}" title="${a.date}"></i>`).join("")}</div>
+      <p class="small muted" style="margin:8px 0 0">${d.reviews_today} answer${d.reviews_today==1?"":"s"} today · ${d.total_reviews} in total</p></section>
+    <section class="page plain" style="padding-left:20px"><h3>Due for review</h3>
+      <div class="bignum">${d.due}<small>card${d.due==1?"":"s"}</small></div>
+      <p class="small muted">${d.cards_in_review} in rotation · ${d.mature_cards} with an interval of 21+ days</p>
+      <button class="btn" id="go">${d.due ? "Review now" : "Practise"}</button></section>
+  </div>
+  <section class="page plain" style="padding-left:20px"><h3>Skill levels</h3>
+    <p class="small muted" style="margin:0 0 6px">Scale 1–5: early B1 → hard B2. The tutor picks difficulty near your level; it moves after every answer.</p>
+    ${d.levels.map(l => `<div class="lvl"><span>${esc(l.label)}<br><span class="small muted">${l.attempts} attempt${l.attempts==1?"":"s"}</span></span>
+      <div class="track" role="img" aria-label="${esc(l.label)} level ${l.level} of 5"><span></span><span></span><span></span><span></span><div class="fill" style="width:${(l.level-1)/4*100}%"></div></div><span class="n">${l.level.toFixed(1)}</span></div>`).join("")}
+  </section>
+  <section class="page plain" style="padding-left:20px"><h3>Where your mistakes come from</h3>
+    ${d.errors.length ? d.errors.map(e => `<div class="bar"><span>${esc(errLabel(e.error_type))}</span><div class="b" style="width:${e.n/maxErr*100}%"></div><b>${e.n}</b></div>`).join("") : `<div class="empty">No mistakes logged yet. Finish a practice session and they show up here, grouped by type.</div>`}
+  </section>
+  ${d.recent_errors.length ? `<section class="page plain" style="padding-left:20px"><h3>Latest corrections</h3>${d.recent_errors.map(e => `<div class="corr" style="border-top:0;border-bottom:1px dashed var(--line)"><div class="pair">${e.original ? `<s>${esc(e.original)}</s> → ` : ""}<strong>${esc(e.corrected)}</strong></div><div class="muted small">${esc(e.explanation_en)}</div></div>`).join("")}</section>` : ""}`;
+  $("#go").onclick = () => go("study");
+}
+
+/* ------------------------------------------------------------ pronunciation */
+let rec = null;
+function stopRecording(silent){ if (rec && rec.mr && rec.mr.state !== "inactive") { rec.silent = silent; rec.mr.stop(); } if (rec?.stream) rec.stream.getTracks().forEach(t => t.stop()); rec = null; }
+async function renderSpeak(){
+  const app = $("#app");
+  if (!S.pr.sentence){ try { S.pr.sentence = (await api("/api/pronunciation/sentence")).sentence; } catch(e){ app.innerHTML = toast(e.message); return; } }
+  const ok = S.health?.whisper;
+  app.innerHTML = `<section class="page">
+    <h2>Sprechen Sie den Satz</h2>
+    <p class="muted" style="margin:0">Read the sentence aloud. Speech recognition checks which words it understood.</p>
+    <div class="target" id="target" aria-live="polite">${S.pr.result ? targetMarkup(S.pr.result) : esc(S.pr.sentence)}</div>
+    ${ok ? "" : toast("Speech recognition isn't installed on this server. Install it with: pip install faster-whisper")}
+    <div id="msg"></div>
+    <div class="row">
+      <button class="rec" id="rec" aria-label="Start recording" ${ok ? "" : "disabled"}><i></i></button>
+      <span class="muted small" id="recstate">${ok ? "Tap to record" : ""}</span>
+      <label class="btn ghost" style="margin-left:auto">Upload audio<input type="file" id="file" accept="audio/*,video/webm" class="sr" ${ok ? "" : "disabled"}></label>
+      <button class="btn ghost" id="newS">New sentence</button>
+    </div>
+    <audio id="play" controls hidden style="width:100%;margin-top:14px"></audio>
+    ${S.pr.result ? resultBlock(S.pr.result) : ""}
+    <p class="note">This is speech-to-text, nothing more: it shows which words a recogniser understood, not how good your accent sounds. Recognisers lean toward plausible German, so it can be more forgiving than a person. Numbers may come back as digits.</p>
+  </section>`;
+  $("#newS").onclick = async () => { S.pr = {sentence:(await api("/api/pronunciation/sentence?exclude=" + encodeURIComponent(S.pr.sentence))).sentence}; renderSpeak(); };
+  $("#rec").onclick = toggleRec;
+  $("#file").onchange = e => { const f = e.target.files[0]; if (f) sendAudio(f, f.name); };
+}
+function targetMarkup(r){
+  return r.words.map(w => `<span class="w ${w.status}">${w.status==="wrong"||w.status==="close" ? `<span class="heard">${esc(w.heard)}</span>` : ""}${esc(w.word)}</span>`).join(" ");
+}
+function resultBlock(r){
+  return `<div style="margin-top:18px"><div class="verdict ${r.score>=.9?"correct":r.score>=.6?"partially_correct":"incorrect"}"><b>${r.ok} of ${r.total} words recognised</b></div>
+  <p class="small legend"><span style="background:linear-gradient(transparent 55%,var(--mark) 55%)">close</span><span style="color:var(--red);text-decoration:line-through">heard differently</span><span style="color:var(--red);border-bottom:2px dashed var(--red)">not heard</span></p>
+  <p class="small"><span class="muted">Recogniser heard:</span> <span style="font-family:var(--de);font-size:17px">${esc(r.transcript) || "<i>nothing</i>"}</span></p>
+  ${r.extra_words.length ? `<p class="small muted">Extra words: ${esc(r.extra_words.join(" "))}</p>` : ""}</div>`;
+}
+async function toggleRec(){
+  if (rec){ stopRecording(false); return; }
+  if (!navigator.mediaDevices?.getUserMedia){ $("#msg").innerHTML = toast("Recording isn't available here (needs HTTPS or localhost). Use “Upload audio” instead."); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr = new MediaRecorder(stream), chunks = [];
+    rec = {mr, stream, silent:false};
+    const mine = rec;
+    mr.ondataavailable = e => chunks.push(e.data);
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (mine.silent || !chunks.length) return;
+      const blob = new Blob(chunks, {type: mr.mimeType || "audio/webm"});
+      const p = $("#play"); if (p){ p.src = URL.createObjectURL(blob); p.hidden = false; }
+      const ext = (mr.mimeType || "").includes("mp4") ? "mp4" : "webm";
+      sendAudio(blob, "recording." + ext);
+    };
+    mr.start();
+    $("#rec").classList.add("on"); $("#rec").setAttribute("aria-label", "Stop recording"); $("#recstate").textContent = "Recording… tap to stop";
+  } catch(e){ rec = null; $("#msg").innerHTML = toast("Microphone unavailable (" + (e.name || "error") + "). Allow access, or use “Upload audio”."); }
+}
+async function sendAudio(blob, name){
+  const fd = new FormData(); fd.append("target", S.pr.sentence); fd.append("audio", blob, name);
+  const st = $("#recstate"); if (st) st.textContent = "Transcribing… (the first run loads the model)";
+  $("#rec")?.classList.remove("on");
+  try { S.pr.result = await api("/api/pronunciation/check", {method:"POST", body:fd}); }
+  catch(e){ $("#msg").innerHTML = toast(e.message); if (st) st.textContent = "Tap to record"; return; }
+  const keep = $("#play")?.src; renderSpeak();
+  if (keep && keep.startsWith("blob:")){ const p = $("#play"); p.src = keep; p.hidden = false; }
+}
+boot();
+</script>
+</body>
+</html>

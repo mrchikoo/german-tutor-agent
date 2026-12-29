@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.db
+.pytest_cache/
+.env
+*.db-*
+demo-data/
+.env.*
+!.env.example
+*.wav
+*.webm
+*.m4a
+*.mp3
+.DS_Store
