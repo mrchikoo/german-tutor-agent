@@ -140,3 +140,7 @@ tests/          pytest suite
 scripts/        screenshots.py (README screenshots)
 Dockerfile      requirements*.txt
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
